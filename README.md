@@ -2,7 +2,10 @@
 
 Analisis dinamika diskusi gaya parenting di media sosial berbahasa Indonesia: pemetaan topik, sentimen, dan tren temporal.
 
-Repo ini saat ini berisi tahap **pengumpulan data** dari X API v2 (Full-Archive Search, hanya *Posts: Read*).
+Repo ini berisi seluruh pipeline penelitian:
+
+- **TK 2 – Pengumpulan dan persiapan data**: pengambilan post dari X API v2 (Full-Archive Search, hanya *Posts: Read*), labeling relevansi, dan preprocessing teks.
+- **TK 3 – Analisis data**: descriptive analytics, topic modeling (BERTopic), analisis sentimen, dan analisis temporal.
 
 ## Pertanyaan Penelitian
 
@@ -10,45 +13,73 @@ Repo ini saat ini berisi tahap **pengumpulan data** dari X API v2 (Full-Archive 
 2. **RQ2** - Bagaimana sentimen pengguna pada topik-topik tersebut?
 3. **RQ3** - Bagaimana topik dan sentimen berubah dari waktu ke waktu?
 
+## Ringkasan Dataset
+
+| Aspek | Keterangan |
+|---|---|
+| Platform | X (Twitter), X API v2 Full-Archive Search |
+| Periode | 1 Oktober 2025 – 30 September 2026 (12 bulan) |
+| Bahasa | `lang:id`, tanpa retweet |
+| Post dikumpulkan | 8.400 (700 per bulan) |
+| Lolos labeling relevansi | 8.068 |
+| Korpus topik (RQ1 & RQ3) | 7.356 setelah preprocessing; 7.026 setelah language filtering |
+| Data yang dibagikan | Hanya ID post (`data/post_ids_YYYY-MM.csv`) |
+
+Sesuai ketentuan X, dataset lengkap (teks post) tidak dipublikasikan di repo ini. Notebook hanya menampilkan sebagian kecil kutipan post sebagai contoh untuk interpretasi. Dataset dapat dibangun ulang (*rehydrate*) dari daftar ID menggunakan X API.
+
 ## Struktur Repository
 
 ```
 sowang/
 ├── data/
-│   ├── raw/   
-│   ├── intrerim/       
-│   ├── processed/
-│   ├── labeling/
-│   ├── external/  
-│   └── post_ids_YYYY-MM.csv     
-├── logs/
+│   ├── raw/                       # data asli API (tidak di-commit)
+│   ├── interim/                   # (tidak di-commit)
+│   ├── labeling/                  # (tidak di-commit)
+│   ├── processed/                 # (tidak di-commit)
+│   │   ├── RQ1&3/                 # topic_preprocess_output.csv, preprocess_report.json
+│   │   └── RQ2/
+│   ├── external/                  # (tidak di-commit)
+│   └── post_ids_YYYY-MM.csv       # ID post per bulan
+├── logs/                          # log run pengumpulan data per bulan
 ├── notebook/
-│   ├── 01_prepare_data.ipynb
-│   ├── 02_labeling.ipynb
-│   ├── 03_preprocess_1_3.ipynb
-│   └── 03_preprocess_2.ipynb
-├── scripts/
-│   ├── config.py        
-│   └── collect_data.py        
+│   ├── 01_prepare_data.ipynb      # TK 2
+│   ├── 02_labeling.ipynb          # TK 2
+│   ├── 03_preprocess_1_3.ipynb    # TK 2
+│   ├── 03_preprocess_2.ipynb      # TK 2
+│   ├── 04_descriptive.ipynb       # TK 3
+│   ├── 05_topic_modeling.ipynb    # TK 3
+│   ├── 06_sentiment_analysis.ipynb# TK 3
+│   └── 07_temporal_analysis.ipynb # TK 3
+├── outputs/                       # hasil analisis TK 3
+│   ├── descriptive/
+│   ├── topic_modeling/
+│   ├── sentiment/
+│   └── temporal/
+├── script/
+│   ├── config.py
+│   └── collect_data.py
 ├── .gitignore
+├── README.md
 └── requirements.txt
 ```
 
 ## Persiapan
 
 ```bash
+python -m venv .venv
+.venv\Scripts\activate            # Windows  (macOS/Linux: source .venv/bin/activate)
 pip install -r requirements.txt
-cp .env.example .env              # lalu isi X_BEARER_TOKEN
 ```
 
-Tambahkan ke `.gitignore`:
+Untuk pengumpulan data, buat file `.env` di root repo yang berisi token X API:
 
 ```
-.env
-data/raw/
+X_BEARER_TOKEN=isi_token_anda
 ```
 
-## Cara Menjalankan
+Jika `.env` tidak ada, script akan meminta token secara interaktif.
+
+## Tahap 1: Pengumpulan Data (TK 2)
 
 Jalankan dari root repo.
 
@@ -65,7 +96,7 @@ Opsi lain: `--target N` (jumlah post), `--yes` (lewati konfirmasi `YA`).
 
 Jika proses terhenti (error, budget habis, Ctrl+C), jalankan perintah yang **sama** lagi. Script melanjutkan dari checkpoint.
 
-## Strategi Pengumpulan
+### Strategi Pengumpulan
 
 | Aspek | Strategi |
 |---|---|
@@ -75,7 +106,7 @@ Jika proses terhenti (error, budget habis, Ctrl+C), jalankan perintah yang **sam
 | Duplikasi | Dedup berdasarkan ID dan teks yang dinormalisasi (URL, mention, tanda baca dibuang) |
 | Kekurangan kuota | Kelompok langka yang kurang diisi oleh Umum, lalu oleh sisa irisan waktu yang belum dicari |
 | Rate limit | 1 request per detik, 300 request per 15 menit per app; saat 429 menunggu `Retry-After`, lalu `x-rate-limit-reset`, lalu exponential backoff dengan jitter |
-| Biaya | $0,005 per post yang dikembalikan API; budget lokal `BUDGET_USD` (default $5,00) dan konfirmasi `YA` sebelum request berbayar |
+| Biaya | $0,005 per post yang dikembalikan API; budget lokal `BUDGET_USD` di `script/config.py` dan konfirmasi `YA` sebelum request berbayar |
 | Data minimal | Tanpa `expansions` (tidak ada tagihan user/media); tidak menyimpan author |
 
 ### Pembagian kuota per bulan
@@ -89,7 +120,9 @@ Jika proses terhenti (error, budget habis, Ctrl+C), jalankan perintah yang **sam
 | Permisif | 63 | pola asuh permisif, permissive parenting, terlalu memanjakan anak | RQ2 |
 | Lain | 49 | helicopter parenting, attachment parenting, intensive parenting | RQ2 |
 
-## Kolom Data (`posts_YYYY-MM.csv`)
+Realisasinya, kelompok gaya parenting spesifik tidak mencapai kuota karena volume post-nya kecil (misalnya demokratis hanya 31 post dalam 12 bulan), sehingga kekurangannya diisi oleh kelompok Umum. Rincian per kelompok ada di `outputs/descriptive/group_quota_vs_actual.csv`.
+
+### Kolom Data (`posts_YYYY-MM.csv`)
 
 | Kolom | Keterangan |
 |---|---|
@@ -98,30 +131,56 @@ Jika proses terhenti (error, budget habis, Ctrl+C), jalankan perintah yang **sam
 | `keyword` | Keyword yang muncul di teks (dilabeli lokal, gratis) |
 | `id` | ID post |
 | `created_at` | Waktu pembuatan post (UTC) |
-| `lang` | Bahasa post (`id`) |
+| `lang` | Bahasa post (`in`, kode lama untuk Indonesia) |
 | `text` | Teks post |
 | `conversation_id` | ID percakapan |
 | `like_count`, `reply_count`, `repost_count` | Metrik publik saat pengambilan |
 | `collected_at` | Waktu pengambilan data (UTC) |
 
-## Alur Pengolahan Data
+## Tahap 2: Persiapan Data (TK 2)
 
-Setelah data dikumpulkan melalui X API, data diolah secara bertahap menggunakan notebook di folder `notebook/`. Proses ini mencakup persiapan data, pelabelan relevansi topik parenting, dan preprocessing teks sebelum digunakan untuk analisis lebih lanjut.
+| Notebook | Deskripsi | Output |
+|---|---|---|
+| `01_prepare_data.ipynb` | Menggabungkan data per bulan dan memeriksa struktur, duplikasi, serta kualitas data awal. | `data/interim/` |
+| `02_labeling.ipynb` | Melabeli relevansi post terhadap topik parenting (spam, promosi, penggunaan *parenting* non-literal dikeluarkan), dilanjutkan labeling manual sampel sebagai acuan evaluasi. | `data/labeling/` |
+| `03_preprocess_1_3.ipynb` | Preprocessing untuk topic modeling dan analisis temporal (RQ1 & RQ3): normalisasi slang, tokenisasi, stopword, stemming, bigram, serta penandaan korpus. | `data/processed/RQ1&3/` |
+| `03_preprocess_2.ipynb` | Preprocessing untuk analisis sentimen (RQ2). | `data/processed/RQ2/` |
 
-### Notebook
+Prinsip preprocessing: teks asli tidak diubah, semua hasil disimpan di kolom baru, dan tidak ada baris yang dibuang. Post yang tidak layak untuk topic modeling cukup ditandai (`in_topic_corpus = False`) beserta alasannya (`exclude_reason`).
 
-Pengolahan data dilakukan menggunakan notebook Jupyter (.ipynb) di folder notebook/. Setiap notebook dijalankan seperti notebook Python pada umumnya, mengikuti urutan tahapan pengolahan data yang telah disusun.
+## Tahap 3: Analisis Data (TK 3)
 
-| Notebook | Deskripsi |
+| Notebook | Deskripsi | Input | Output |
+|---|---|---|---|
+| `04_descriptive.ipynb` | Validasi data, alur penyaringan, kuota vs realisasi per kelompok keyword, pola temporal (bulan, hari, jam WIB), karakteristik konten (panjang teks, istilah, hashtag), dan distribusi engagement. | `data/processed/RQ1&3/`, `logs/` | `outputs/descriptive/` |
+| `05_topic_modeling.ipynb` | Topic modeling dengan BERTopic (RQ1): eksperimen parameter, evaluasi (NPMI, topic diversity, outlier ratio), language detection dan filtering, labeling topik manual, serta ekspor topik per post. | `data/processed/RQ1&3/` | `outputs/topic_modeling/` |
+| `06_sentiment_analysis.ipynb` | Analisis sentimen dan evaluasinya (RQ2). | `data/processed/RQ2/`, `outputs/topic_modeling/final/` | `outputs/sentiment/` |
+| `07_temporal_analysis.ipynb` | Perubahan topik dan sentimen dari waktu ke waktu (RQ3). | `outputs/topic_modeling/final/`, `outputs/sentiment/` | `outputs/temporal/` |
+
+Jalankan notebook sesuai urutan nomor. Notebook 06 dan 07 memakai hasil topic modeling, jadi `05_topic_modeling.ipynb` harus dijalankan lebih dulu.
+
+### Output utama
+
+| File | Isi |
 |---|---|
-| `01_prepare_data.ipynb` | Menyiapkan dan memeriksa data hasil pengumpulan, termasuk pengecekan struktur data, duplikasi, dan kualitas data awal. |
-| `02_labeling.ipynb` | Melakukan pelabelan untuk mengidentifikasi post yang relevan dengan topik parenting dan membedakannya dari post yang tidak relevan. Pada tahap akhir, dilakukan labeling manual terhadap sampel data untuk memperoleh data berlabel yang dapat digunakan sebagai acuan evaluasi. |
-| `03_preprocess_1_3.ipynb` | Melakukan preprocessing teks untuk menyiapkan data bagi analisis pertanyaan penelitian 1 dan 3 terkait topic modeling dan temporal analysis. |
-| `03_preprocess_2.ipynb` | Melanjutkan preprocessing teks untuk pertanyaan penelitian 2 terkait analisis sentimen. |
+| `outputs/descriptive/descriptive_summary.json` | Angka ringkasan dataset yang dikutip di laporan |
+| `outputs/descriptive/data_funnel.csv` | Jumlah post di setiap tahap penyaringan |
+| `outputs/descriptive/group_quota_vs_actual.csv` | Kuota vs realisasi per kelompok keyword |
+| `outputs/descriptive/figures/` | Grafik deskriptif (alur data, distribusi bulanan, heatmap jam posting, istilah, engagement) |
+| `outputs/topic_modeling/final/topic_assignments.csv` | Topik setiap post (`id`, `month`, `topic_id`, `topic_label`, status), dipakai untuk integrasi RQ2 dan RQ3 |
+| `outputs/topic_modeling/final/topic_summary.csv` | Daftar topik, kata kunci, label, dan proporsinya |
+| `outputs/topic_modeling/figures/` | Grafik distribusi topik, kata kunci, intertopic distance map, dan heatmap kemiripan topik |
 
-### Tahapan Pengolahan
+### Menjalankan notebook
 
-1. **Data validation and cleaning** — Memeriksa kualitas data, menangani duplikasi, dan membersihkan teks dari elemen yang tidak diperlukan, seperti URL, mention, atau karakter tertentu, sesuai kebutuhan analisis.
-2. **Labeling** — Mengidentifikasi relevansi post terhadap topik parenting. Post yang membahas pengasuhan secara substantif dipertahankan, sedangkan spam, promosi yang tidak relevan, penggunaan kata *parenting* secara nonliteral, dan konten lain yang tidak sesuai dapat dikeluarkan.
-3. **Text preprocessing** — Menormalisasi teks, melakukan tokenisasi, menghapus stopwords, dan melakukan stemming bahasa Indonesia jika diperlukan. Tahapan diterapkan sesuai kebutuhan model dan tujuan analisis.
-4. **Data siap analisis** — Menghasilkan data yang telah dibersihkan dan diproses untuk mendukung topic modeling (RQ1), analisis sentimen (RQ2), dan  analisis perubahan topik dan sentimen dari waktu ke waktu (RQ3).
+Lokal: aktifkan virtual environment, lalu buka notebook dari folder `notebook/` (Jupyter atau VS Code). Path input dan output dideteksi otomatis relatif terhadap root repo. Notebook juga dapat dijalankan di Google Colab dengan menyesuaikan variabel `ROOT` pada sel konfigurasi path.
+
+Notebook 05 membutuhkan paket tambahan (BERTopic, sentence-transformers, UMAP, HDBSCAN, fastText langdetect) yang dipasang di awal notebook, dan sebaiknya dijalankan dengan GPU.
+
+Checkpoint model BERTopic dan embedding berukuran besar (±1 GB) dan tidak di-commit. Notebook 05 akan membuatnya ulang saat dijalankan.
+
+## Reproduksibilitas
+
+- Seed tetap `2026` dipakai pada pengumpulan data, preprocessing, dan pemodelan.
+- Notebook analisis memvalidasi dataset input (jumlah baris dan hash SHA-256) sebelum memproses data.
+- Daftar ID post per bulan dan log setiap run pengumpulan disimpan di repo.

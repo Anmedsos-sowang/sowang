@@ -1,0 +1,7 @@
+,kuota_12_bulan,dikumpulkan,lolos_labeling,korpus_topik,realisasi_vs_kuota_%,retensi_labeling_%,porsi_dataset_%
+Umum,4200,6728,6407,5796,160.2,95.2,79.4
+Gentle / positive,1176,936,936,878,79.6,100.0,11.6
+Otoriter / strict,840,480,478,440,57.1,99.6,5.9
+Demokratis / authoritative,840,31,30,30,3.7,96.8,0.4
+Permisif,756,188,180,175,24.9,95.7,2.2
+"Lain (helicopter, attachment, ...)",588,37,37,37,6.3,100.0,0.5

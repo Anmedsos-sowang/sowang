@@ -1,0 +1,6 @@
+tahap,jumlah_post,pct_dari_awal,berkurang
+Dikumpulkan dari X API (unik),8400,100.0,0
+Lolos labeling relevansi (TK 2),8068,96.0,332
+Masuk korpus topik (preprocessing TK 2),7356,87.6,712
+Korpus akhir setelah language filtering (TK 3),7026,83.6,330
+Masuk ke salah satu topik (non-outlier),3828,45.6,3198

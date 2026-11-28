@@ -1,0 +1,27 @@
+{
+  "input_file": "data\\processed\\RQ1&3\\topic_preprocess_output.csv",
+  "input_sha256": "094fae4d37d8e3edb05d90fb436948cd54fd6f20bab7bac62371710ca316dde7",
+  "n_collected": 8400,
+  "n_after_labeling": 8068,
+  "n_topic_corpus": 7356,
+  "period_wib": [
+    "2025-10-01 09:52:07+07:00",
+    "2026-09-30 21:14:03+07:00"
+  ],
+  "n_conversations": 7205,
+  "pct_reply": 46.1,
+  "group_counts": {
+    "umum": 6407,
+    "gentle": 936,
+    "otoriter": 478,
+    "demokratis": 30,
+    "permisif": 180,
+    "lain": 37
+  },
+  "median_word_count": 23.0,
+  "pct_engagement_zero": 51.0,
+  "median_like": 0.0,
+  "top1pct_engagement_share": 85.0,
+  "busiest_hour_wib": 22,
+  "pct_with_hashtag": 5.3
+}

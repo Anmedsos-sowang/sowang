@@ -1,6 +1,19 @@
+# Pengumpulan dan persiapan data (TK 2)
 requests
 python-dotenv
 Sastrawi
 gensim
 pandas
 ipykernel
+
+# Analisis data (TK 3)
+numpy
+matplotlib
+# Topic modeling (05_topic_modeling.ipynb)
+bertopic
+sentence-transformers
+umap-learn
+hdbscan
+scikit-learn
+plotly
+fasttext-langdetect
