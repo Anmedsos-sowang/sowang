@@ -10,6 +10,7 @@ data/interim/
 data/labeling/
 data/processed/
 data/external/
+data/lexicon/
 # Output analisis: file besar (>100 MB, ditolak GitHub)
 outputs/**/checkpoints*/
 outputs/**/*.npy
@@ -20,3 +21,16 @@ outputs/topic_modeling/language_filtered/filtered_corpus.csv
 outputs/topic_modeling/audit/
 outputs/topic_modeling/language_detection/language_review_candidates*.csv
 outputs/topic_modeling/language_detection/language_validation.csv
+
+# Sentimen: berisi teks post atau ID tweet
+outputs/sentiment/annotation_key.csv
+outputs/sentiment/annotation_sheet.csv
+outputs/sentiment/annotation_sheet_filled.csv
+outputs/sentiment/error_analysis_template.csv
+outputs/sentiment/pred_cache_*.csv
+outputs/sentiment/representative_examples.csv
+outputs/sentiment/sentiment_predictions.csv
+outputs/sentiment/comparison/baris_sulit_template_error*.csv
+outputs/sentiment/comparison/cache_*.csv
+outputs/sentiment/comparison/partial_*.csv
+outputs/sentiment/comparison/llm_cek_manual_alasan.csv

@@ -1,0 +1,3 @@
+﻿is_reply,n_negative,n_neutral,n_positive,n,pct_negative,pct_neutral,pct_positive,net,net_ci95,small_n
+Post/non-balasan,1340,1436,1215,3991,33.5755,35.981,30.4435,-0.0313,0.0248,False
+Balasan (reply),1197,961,877,3035,39.4399,31.6639,28.8962,-0.1054,0.0292,False

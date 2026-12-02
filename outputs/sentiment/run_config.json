@@ -1,0 +1,52 @@
+{
+  "dijalankan": "2026-12-02T17:48:08",
+  "model_baseline": "w11wo/indonesian-roberta-base-sentiment-classifier",
+  "metode_final": "RoBERTa (mentah + kalibrasi)",
+  "metode_terbaik_evaluasi": "LLM (gemini-4-hydrogen, low)",
+  "alasan_override": "biaya panggilan API berbayar untuk seluruh data, teks post tidak dikirim ke pihak ketiga, hasil model lokal dapat direproduksi tanpa kunci API, tersedianya skor keyakinan untuk analisis sensitivitas, dan keluaran LLM yang dapat tidak valid",
+  "spesifikasi_metode_final": "('calib', 'RoBERTa (mentah)')",
+  "llm_model": "gemini-4-hydrogen",
+  "llm_thinking_level": "LOW",
+  "llm_temperature": [
+    null,
+    null
+  ],
+  "inset_revision": "9cb9d2971c575d64f4f0ed13c35048095f072a5b",
+  "cv_repeats": 5,
+  "n_gold": 300,
+  "kolom_teks": "text_sentiment",
+  "max_len": 128,
+  "batch_size": 64,
+  "seed": 42,
+  "subset_analisis": [
+    "assigned",
+    "outlier"
+  ],
+  "subset_topik": "assigned",
+  "noisy_interpretations": [
+    "promotional",
+    "limited_relevance",
+    "limited_context"
+  ],
+  "conf_threshold": 0.6,
+  "min_n": 30,
+  "n_sampel_anotasi": 300,
+  "jumlah_pelabel_per_sampel": 2,
+  "seluruh_sampel_dianotasi_ganda": true,
+  "n_total": 8068,
+  "n_assigned": 3828,
+  "n_outlier": 3198,
+  "evaluasi_dijalankan": true,
+  "versi": {
+    "transformers": "5.21.0",
+    "torch": "2.14.1",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.15.3",
+    "pandas": "2.2.3",
+    "numpy": "2.1.3",
+    "matplotlib": "3.10.0",
+    "requests": "2.32.3",
+    "google-genai": "3.6.1"
+  },
+  "python": "3.13.5"
+}

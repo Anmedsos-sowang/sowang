@@ -1,0 +1,7 @@
+,nilai
+Keluaran tidak valid setelah retry (n),46.0
+Baris yang butuh retry (n),51.0
+Konsistensi run1 vs run2 (%),96.8
+Cohen's kappa run1 vs run2,0.952
+Cohen's kappa antar-manusia (batas atas wajar),0.99
+Cohen's kappa LLM vs gold,0.567

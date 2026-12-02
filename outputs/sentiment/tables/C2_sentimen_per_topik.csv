@@ -1,0 +1,28 @@
+﻿topic_id,topic_label,interpretation_status,n,pct_negative,pct_neutral,pct_positive,net,net_ci95,small_n
+16,Apresiasi terhadap pola asuh orang lain,limited_context,109,1.8349,4.5872,93.578,0.9174,0.0632,False
+21,Peran ayah dan ibu dalam pengasuhan,interpretable,68,4.4118,16.1765,79.4118,0.75,0.1257,False
+6,Buku dan literatur parenting,interpretable,182,9.3407,31.8681,58.7912,0.4945,0.0963,False
+4,Seminar dan program edukasi parenting,mixed,210,1.9048,64.2857,33.8095,0.319,0.0685,False
+12,Diskusi parenting melalui podcast dan film,interpretable,115,23.4783,26.9565,49.5652,0.2609,0.1494,False
+17,Metafora parenting dalam serial dan fandom,limited_relevance,101,13.8614,53.4653,32.6733,0.1881,0.1285,False
+15,Diskusi pola asuh tegas dan VOC parenting,mixed,109,8.2569,65.1376,26.6055,0.1835,0.1058,False
+8,"Perbandingan gentle, soft, dan VOC parenting",mixed,171,12.8655,60.8187,26.3158,0.1345,0.0919,False
+18,Parenting berdasarkan ajaran Islam,interpretable,98,24.4898,37.7551,37.7551,0.1327,0.1548,False
+19,Parenting selebritas dan fandom,mixed,84,21.4286,44.0476,34.5238,0.131,0.1584,False
+20,Aktivitas media sosial dan rangkuman profil akun,limited_relevance,83,22.8916,48.1928,28.9157,0.0602,0.1552,False
+2,Candaan dan metafora gaya parenting,mixed,254,26.7717,46.8504,26.378,-0.0039,0.0898,False
+23,Perbedaan gaya parenting antargenerasi,interpretable,60,33.3333,35.0,31.6667,-0.0167,0.2057,False
+3,Kesiapan menikah dan menjadi orang tua,interpretable,245,34.6939,34.6939,30.6122,-0.0408,0.1013,False
+13,Promosi siaran edukasi parenting,promotional,111,33.3333,37.8378,28.8288,-0.045,0.1471,False
+9,Evaluasi pola asuh dan pengalaman orang tua,interpretable,163,42.3313,28.2209,29.4479,-0.1288,0.1289,False
+22,Perbandingan parenting Asia dan Barat,interpretable,60,40.0,33.3333,26.6667,-0.1333,0.2055,False
+25,Parenting dan kesehatan mental,interpretable,50,36.0,42.0,22.0,-0.14,0.2096,False
+11,Keingintahuan terhadap pola asuh orang lain,mixed,131,46.5649,28.2443,25.1908,-0.2137,0.1409,False
+10,Kondisi ekonomi keluarga dan kesiapan pengasuhan,interpretable,158,46.2025,29.7468,24.0506,-0.2215,0.1264,False
+7,Trauma dan dampak emosional pola asuh,interpretable,173,46.2428,32.3699,21.3873,-0.2486,0.1172,False
+1,Refleksi pengalaman pola asuh masa kecil,interpretable,261,54.4061,20.6897,24.9042,-0.295,0.1021,False
+14,Gender dan patriarki dalam pola asuh,mixed,110,51.8182,32.7273,15.4545,-0.3636,0.138,False
+5,"Kedisiplinan, aturan, dan perilaku anak",mixed,184,53.2609,30.9783,15.7609,-0.375,0.1074,False
+24,Pola asuh dan hubungan antarsaudara,mixed,51,60.7843,19.6078,19.6078,-0.4118,0.2208,False
+0,"Gentle parenting, permissive parenting, dan batasan pengasuhan",interpretable,487,60.3696,22.9979,16.6324,-0.4374,0.0676,False
+-1,Outlier (tidak masuk topik),outlier,3198,38.1801,32.8643,28.9556,-0.0922,0.0282,False

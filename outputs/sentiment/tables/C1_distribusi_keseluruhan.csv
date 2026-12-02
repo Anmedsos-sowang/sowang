@@ -1,0 +1,4 @@
+﻿subset,n_negative,n_neutral,n_positive,n,pct_negative,pct_neutral,pct_positive,net,net_ci95,small_n
+Semua data analisis,2537,2397,2092,7026,36.1087,34.1161,29.7751,-0.0633,0.0189,False
+assigned,1316,1346,1166,3828,34.3783,35.162,30.4598,-0.0392,0.0255,False
+outlier,1221,1051,926,3198,38.1801,32.8643,28.9556,-0.0922,0.0282,False

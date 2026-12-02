@@ -1,0 +1,5 @@
+﻿skenario,n_negative,n_neutral,n_positive,n,pct_negative,pct_neutral,pct_positive,net,net_ci95,small_n
+Utama: assigned,1316,1346,1166,3828,34.3783,35.162,30.4598,-0.0392,0.0255,False
+S1: assigned tanpa topik noisy,1244,1205,975,3424,36.3318,35.1928,28.4755,-0.0786,0.0268,False
+Utama: assigned + outlier,2537,2397,2092,7026,36.1087,34.1161,29.7751,-0.0633,0.0189,False
+"S2: assigned + outlier, keyakinan >= 0.6",1615,1073,1314,4002,40.3548,26.8116,32.8336,-0.0752,0.0264,False

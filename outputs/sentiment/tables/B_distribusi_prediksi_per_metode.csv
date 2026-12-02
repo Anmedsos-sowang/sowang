@@ -1,0 +1,4 @@
+﻿,gold,"LLM (gemini-4-hydrogen, low)",RoBERTa (mentah + kalibrasi),RoBERTa (normalisasi + kalibrasi),IndoBERT (mdhugol),RoBERTa (normalisasi),RoBERTa (mentah)
+Negatif,83,99,109,113,131,165,160
+Netral,133,122,97,87,69,20,22
+Positif,84,79,94,100,100,115,118

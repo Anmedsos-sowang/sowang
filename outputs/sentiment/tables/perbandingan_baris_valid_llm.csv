@@ -1,0 +1,11 @@
+﻿metode,macro_F1_semua_baris,macro_F1_baris_valid
+"LLM (gemini-4-hydrogen, low)",0.7205,0.7669
+RoBERTa (mentah + kalibrasi),0.6316,0.6353
+RoBERTa (normalisasi + kalibrasi),0.6074,0.6105
+IndoBERT (mdhugol),0.5737,0.5789
+TF-IDF + LogReg (normalisasi),0.4807,0.5123
+TF-IDF + LogReg (mentah),0.4776,0.5123
+RoBERTa (normalisasi),0.4871,0.4899
+RoBERTa (mentah),0.483,0.4816
+Leksikon InSet (mentah),0.2603,0.2597
+Leksikon InSet (normalisasi),0.2542,0.2493

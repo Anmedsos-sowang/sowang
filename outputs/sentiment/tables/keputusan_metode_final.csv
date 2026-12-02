@@ -1,0 +1,12 @@
+﻿,nilai
+metode_terbaik_evaluasi,"LLM (gemini-4-hydrogen, low)"
+macro_F1_terbaik,0.7205
+metode_prediksi_seluruh_data,RoBERTa (mentah + kalibrasi)
+macro_F1_metode_prediksi,0.6316
+macro_F1_CV_metode_prediksi,0.615 ± 0.014
+selisih_berpasangan (terbaik - metode prediksi),"+0.089 [+0.026, +0.152]"
+override,True
+alasan,"biaya panggilan API berbayar untuk seluruh data, teks post tidak dikirim ke pihak ketiga, hasil model lokal dapat direproduksi tanpa kunci API, tersedianya skor keyakinan untuk analisis sensitivitas, dan keluaran LLM yang dapat tidak valid"
+llm_keluaran_invalid,46
+n_gold,300
+n_data_dengan_teks,8068
