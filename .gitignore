@@ -1,26 +1,42 @@
+# Python
 __pycache__/
 *.pyc
-.env
+
+# Virtual environments
 .venv/
+.venv311/
+venv/
+
+# Environment variables
+.env
 .env.*
 !.env.example
 
+# Jupyter
+.ipynb_checkpoints/
+
+# Dataset
 data/raw/
 data/interim/
 data/labeling/
 data/processed/
 data/external/
 data/lexicon/
-# Output analisis: file besar (>100 MB, ditolak GitHub)
+
+# Large model artifacts
 outputs/**/checkpoints*/
 outputs/**/*.npy
+outputs/**/*.safetensors
+outputs/**/*.pkl
+outputs/**/*.joblib
 
-# Output analisis: file yang memuat teks post (tidak dipublikasikan sesuai ketentuan X)
+# Sensitive topic modeling outputs
 outputs/**/*_full.csv
-outputs/topic_modeling/language_filtered/filtered_corpus.csv
+outputs/**/topic_assignments.csv
+outputs/**/lda_representative_documents.csv
 outputs/topic_modeling/audit/
-outputs/topic_modeling/language_detection/language_review_candidates*.csv
-outputs/topic_modeling/language_detection/language_validation.csv
+outputs/topic_modeling/language_detection/
+outputs/topic_modeling/language_filtered/
 
 # Sentimen: berisi teks post atau ID tweet
 outputs/sentiment/annotation_key.csv
@@ -34,3 +50,7 @@ outputs/sentiment/comparison/baris_sulit_template_error*.csv
 outputs/sentiment/comparison/cache_*.csv
 outputs/sentiment/comparison/partial_*.csv
 outputs/sentiment/comparison/llm_cek_manual_alasan.csv
+
+# Temporary files
+temp/
+struktur_project.txt

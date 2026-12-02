@@ -1,0 +1,110 @@
+{
+    "-1": {
+        "label": "Unassigned / Outlier",
+        "interpretation_status": "outlier"
+    },
+    "0": {
+        "label": "Gentle parenting, permissive parenting, dan batasan pengasuhan",
+        "interpretation_status": "interpretable"
+    },
+    "1": {
+        "label": "Refleksi pengalaman pola asuh masa kecil",
+        "interpretation_status": "interpretable"
+    },
+    "2": {
+        "label": "Candaan dan metafora gaya parenting",
+        "interpretation_status": "mixed"
+    },
+    "3": {
+        "label": "Kesiapan menikah dan menjadi orang tua",
+        "interpretation_status": "interpretable"
+    },
+    "4": {
+        "label": "Seminar dan program edukasi parenting",
+        "interpretation_status": "mixed"
+    },
+    "5": {
+        "label": "Kedisiplinan, aturan, dan perilaku anak",
+        "interpretation_status": "mixed"
+    },
+    "6": {
+        "label": "Buku dan literatur parenting",
+        "interpretation_status": "interpretable"
+    },
+    "7": {
+        "label": "Trauma dan dampak emosional pola asuh",
+        "interpretation_status": "interpretable"
+    },
+    "8": {
+        "label": "Perbandingan gentle, soft, dan VOC parenting",
+        "interpretation_status": "mixed"
+    },
+    "9": {
+        "label": "Evaluasi pola asuh dan pengalaman orang tua",
+        "interpretation_status": "interpretable"
+    },
+    "10": {
+        "label": "Kondisi ekonomi keluarga dan kesiapan pengasuhan",
+        "interpretation_status": "interpretable"
+    },
+    "11": {
+        "label": "Keingintahuan terhadap pola asuh orang lain",
+        "interpretation_status": "mixed"
+    },
+    "12": {
+        "label": "Diskusi parenting melalui podcast dan film",
+        "interpretation_status": "interpretable"
+    },
+    "13": {
+        "label": "Promosi siaran edukasi parenting",
+        "interpretation_status": "promotional"
+    },
+    "14": {
+        "label": "Gender dan patriarki dalam pola asuh",
+        "interpretation_status": "mixed"
+    },
+    "15": {
+        "label": "Diskusi pola asuh tegas dan VOC parenting",
+        "interpretation_status": "mixed"
+    },
+    "16": {
+        "label": "Apresiasi terhadap pola asuh orang lain",
+        "interpretation_status": "limited_context"
+    },
+    "17": {
+        "label": "Metafora parenting dalam serial dan fandom",
+        "interpretation_status": "limited_relevance"
+    },
+    "18": {
+        "label": "Parenting berdasarkan ajaran Islam",
+        "interpretation_status": "interpretable"
+    },
+    "19": {
+        "label": "Parenting selebritas dan fandom",
+        "interpretation_status": "mixed"
+    },
+    "20": {
+        "label": "Aktivitas media sosial dan rangkuman profil akun",
+        "interpretation_status": "limited_relevance"
+    },
+    "21": {
+        "label": "Peran ayah dan ibu dalam pengasuhan",
+        "interpretation_status": "interpretable"
+    },
+    "22": {
+        "label": "Perbandingan parenting Asia dan Barat",
+        "interpretation_status": "interpretable"
+    },
+    "23": {
+        "label": "Perbedaan gaya parenting antargenerasi",
+        "interpretation_status": "interpretable"
+    },
+    "24": {
+        "label": "Pola asuh dan hubungan antarsaudara",
+        "interpretation_status": "mixed"
+    },
+    "25": {
+        "label": "Parenting dan kesehatan mental",
+        "interpretation_status": "interpretable"
+    }
+}

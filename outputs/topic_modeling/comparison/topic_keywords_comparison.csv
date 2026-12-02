@@ -1,0 +1,63 @@
+﻿method,configuration,topic_id,keywords,npmi,dominant_document_count
+LDA,10,0,"anak, tidak, salah, terlalu, satu",0.10995116451704667,796
+LDA,10,1,"no, no no, ibu, voc, tidak",0.12273509506635963,499
+LDA,10,2,"voc, gentle, anak, tidak, anaknya",0.04392233628333977,934
+LDA,10,3,"anak, laki, ibu, tidak, dulu",0.06388517350504827,648
+LDA,10,4,"orang, tua, orang tua, pola, asuh",0.42581834678801406,1246
+LDA,10,5,"anak, tidak, keluarga, anaknya, semua",0.05899151462855875,580
+LDA,10,6,"tidak, anak, gentle, ni, orang",0.06356501312419809,590
+LDA,10,7,"tidak, belajar, buku, ilmu, nikah",0.08975893914094588,767
+LDA,10,8,"orang, anak, tua, orang tua, kasih",0.29372990559693923,579
+LDA,10,9,"tidak, pola, asuh, pola asuh, pikir",0.37218451407242364,383
+LDA,26,0,"anak, terlalu, tidak, memanjakan, memanjakan anak",0.34275856684769834,310
+LDA,26,1,"voc, tidak, gentle, dulu, lihat",0.05005477989942837,315
+LDA,26,2,"no, no no, tidak, anak, voc",0.1335199510106842,253
+LDA,26,3,"anak, gen, mengurus, semua, didik",-0.024281118690308013,241
+LDA,26,4,"salah, anak, orang, pola, asuh",0.19940940601416143,273
+LDA,26,5,"anak, mendidik, keluarga, mendidik anak, pendidikan",0.1876478351996103,195
+LDA,26,6,"anak, gentle, tidak, ni, voc",0.05470429131275543,304
+LDA,26,7,"tidak, sendiri, diri, diri sendiri, rumah",0.22505785200659253,207
+LDA,26,8,"anak, sayang, kasih, mama, papa",0.17360837074208763,249
+LDA,26,9,"kakak, tidak, adik, menerapkan, jg",0.07054491324599951,185
+LDA,26,10,"gentle, buku, baca, anak, tidak",0.030243660492896028,335
+LDA,26,11,"orang, tuanya, orang tuanya, anak, tidak",0.23698433902804034,355
+LDA,26,12,"pola, asuh, pola asuh, anak, asuh orang",0.4727567885397983,359
+LDA,26,13,"anak, tidak, anaknya, ibu, bapak",0.10009101892391983,268
+LDA,26,14,"belum, siap, nikah, anak, ilmu",0.18301956684049253,228
+LDA,26,15,"laki, laki laki, perempuan, mental, anak laki",0.3962363951273097,172
+LDA,26,16,"baik, ibu, tidak, anak, jawab",0.0779720991770132,221
+LDA,26,17,"gentle, voc, didikan, keluarga, tidak",0.045310383700156664,206
+LDA,26,18,"tidak, anak, belajar, benar, dulu",0.06863710289620961,396
+LDA,26,19,"tidak, anak, ikut, ibu, tiap",0.05833835137277675,256
+LDA,26,20,"mama, tidak, ala, voc, tiba",-0.06932922305552855,206
+LDA,26,21,"kecil, anak, anak kecil, tidak, terima",0.12279857678661413,219
+LDA,26,22,"tidak, ku, ilmu, usah, masing",-0.14382997925524393,228
+LDA,26,23,"orang, tua, orang tua, tidak, anak",0.31157549683647734,549
+LDA,26,24,"tidak, anak, main, ponsel, benar",0.12452843340314565,268
+LDA,26,25,"depan, masa, tahun, anak, ayah",0.15183969244839318,224
+BERTopic,50/5,0,"anak, gentle, tidak, orang, bukan",0.05296339463957646,487
+BERTopic,50/5,1,"tidak, ibu, dulu, orang, sendiri",0.06227593239090964,261
+BERTopic,50/5,2,"voc, lucu, no, mama, no no",-0.001192073761278567,254
+BERTopic,50/5,3,"nikah, suami, istri, menikah, pernikahan",0.2117446042497822,245
+BERTopic,50/5,4,"seminar, belajar, keluarga, tips, program",-0.04353242983567527,210
+BERTopic,50/5,5,"tidak, anak, no, anaknya, voc",0.04548231680365299,184
+BERTopic,50/5,6,"buku, baca, baca buku, book, read",0.45612844706023753,182
+BERTopic,50/5,7,"trauma, emosi, orang, pola, attachment",0.023464553624985514,173
+BERTopic,50/5,8,"gentle, voc, soft, vs voc, voc gentle",0.013754420547864753,171
+BERTopic,50/5,9,"orang tua, tua, orang, tidak, asuh orang",0.369452364597562,163
+BERTopic,50/5,10,"uang, tidak, duit, orang, miskin",0.019261794793712275,158
+BERTopic,50/5,11,"orang tuanya, tuanya, penasaran, orang, anaknya",0.3107952612075972,131
+BERTopic,50/5,12,"podcast, video, menonton, film, youtube",0.05837474978302848,115
+BERTopic,50/5,13,"indonesia, simak, keluarga, keluarga indonesia, tema",0.43741359273872815,111
+BERTopic,50/5,14,"laki, perempuan, laki laki, patriarki, asuh",0.37275301812403683,110
+BERTopic,50/5,15,"voc, anak, pentingnya, ilmu, batak",-0.20558490535250865,109
+BERTopic,50/5,16,"bagus, keren, orang tuanya, tuanya, papa",0.22169780842059747,109
+BERTopic,50/5,17,"no, series, voc, ep, au",-0.21399869182242703,101
+BERTopic,50/5,18,"islam, nabi, islami, muslim, kajian",0.3036585417164303,98
+BERTopic,50/5,19,"nikita, nikita willy, willy, jaehyun, alias",-0.029588739293138832,84
+BERTopic,50/5,20,"instagram, akun, foto, twitter, post",0.2736079799586053,83
+BERTopic,50/5,21,"ayah, good, baik, bagus, kasih",0.08901407472465854,68
+BERTopic,50/5,22,"western, barat, jepang, korea, asian",-0.7146150491818791,60
+BERTopic,50/5,23,"gen, gen alpha, alpha, boomer, milenial",0.5910388064155041,60
+BERTopic,50/5,24,"adik, kakak, adiknya, kakaknya, pertama",0.160412873625103,51
+BERTopic,50/5,25,"mental, mental health, health, kesehatan mental, kesehatan",0.5503820517592828,50
