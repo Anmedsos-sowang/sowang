@@ -54,3 +54,6 @@ outputs/sentiment/comparison/llm_cek_manual_alasan.csv
 # Temporary files
 temp/
 struktur_project.txt
+
+# Generated research outputs (may contain post-level data or large models)
+data/outputs/

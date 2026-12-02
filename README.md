@@ -33,14 +33,12 @@ Sesuai ketentuan X, dataset lengkap (teks post) tidak dipublikasikan di repo ini
 sowang/
 ├── data/
 │   ├── raw/                       # data asli API (tidak di-commit)
-│   ├── interim/                   # (tidak di-commit)
-│   ├── labeling/                  # (tidak di-commit)
-│   ├── processed/                 # (tidak di-commit)
-│   │   ├── RQ1&3/                 # topic_preprocess_output.csv, preprocess_report.json
-│   │   └── RQ2/
-│   ├── external/                  # (tidak di-commit)
-│   └── post_ids_YYYY-MM.csv       # ID post per bulan
-├── logs/                          # log run pengumpulan data per bulan
+│   ├── interim/                  
+│   ├── labeling/                 
+│   ├── processed/                 
+│   ├── external/                  
+│   └── post_ids_YYYY-MM.csv       
+├── logs/                          
 ├── notebook/
 │   ├── 01_prepare_data.ipynb      # TK 2
 │   ├── 02_labeling.ipynb          # TK 2
@@ -50,11 +48,7 @@ sowang/
 │   ├── 05_topic_modeling.ipynb    # TK 3
 │   ├── 06_sentiment_analysis.ipynb# TK 3
 │   └── 07_temporal_analysis.ipynb # TK 3
-├── outputs/                       # hasil analisis TK 3
-│   ├── descriptive/
-│   ├── topic_modeling/
-│   ├── sentiment/
-│   └── temporal/
+├── outputs/                       # cuplikan hasil analisis TK 3          
 ├── script/
 │   ├── config.py
 │   └── collect_data.py
@@ -67,7 +61,7 @@ sowang/
 
 ```bash
 python -m venv .venv
-.venv\Scripts\activate            # Windows  (macOS/Linux: source .venv/bin/activate)
+.venv\Scripts\activate            
 pip install -r requirements.txt
 ```
 
@@ -89,7 +83,8 @@ python script/collect_data.py --smoke-test    # uji token dan query, 10 post (~$
 python script/collect_data.py                 # Oktober 2025, 700 post (default)
 python script/collect_data.py --month 2025-11 # bulan lain (rentang 2025-10 s/d 2026-09)
 
-python -u script/collect_data.py --month 2025-10 --yes | tee logs/run_2025-10.txt  # versi lengkap: sekaligus simpan log hasil run, tinggal ganti bulan & tahun
+# versi lengkap: sekaligus simpan log hasil run, tinggal ganti bulan & tahun
+python -u script/collect_data.py --month 2025-10 --yes | tee logs/run_2025-10.txt  
 ```
 
 Opsi lain: `--target N` (jumlah post), `--yes` (lewati konfirmasi `YA`).
@@ -146,8 +141,6 @@ Realisasinya, kelompok gaya parenting spesifik tidak mencapai kuota karena volum
 | `03_preprocess_1_3.ipynb` | Preprocessing untuk topic modeling dan analisis temporal (RQ1 & RQ3): normalisasi slang, tokenisasi, stopword, stemming, bigram, serta penandaan korpus. | `data/processed/RQ1&3/` |
 | `03_preprocess_2.ipynb` | Preprocessing untuk analisis sentimen (RQ2). | `data/processed/RQ2/` |
 
-Prinsip preprocessing: teks asli tidak diubah, semua hasil disimpan di kolom baru, dan tidak ada baris yang dibuang. Post yang tidak layak untuk topic modeling cukup ditandai (`in_topic_corpus = False`) beserta alasannya (`exclude_reason`).
-
 ## Tahap 3: Analisis Data (TK 3)
 
 | Notebook | Deskripsi | Input | Output |
@@ -155,9 +148,41 @@ Prinsip preprocessing: teks asli tidak diubah, semua hasil disimpan di kolom bar
 | `04_descriptive.ipynb` | Validasi data, alur penyaringan, kuota vs realisasi per kelompok keyword, pola temporal (bulan, hari, jam WIB), karakteristik konten (panjang teks, istilah, hashtag), dan distribusi engagement. | `data/processed/RQ1&3/`, `logs/` | `outputs/descriptive/` |
 | `05_topic_modeling.ipynb` | Topic modeling dengan BERTopic (RQ1): eksperimen parameter, evaluasi (NPMI, topic diversity, outlier ratio), language detection dan filtering, labeling topik manual, serta ekspor topik per post. | `data/processed/RQ1&3/` | `outputs/topic_modeling/` |
 | `06_sentiment_analysis.ipynb` | Analisis sentimen dan evaluasinya (RQ2). | `data/processed/RQ2/`, `outputs/topic_modeling/final/` | `outputs/sentiment/` |
-| `07_temporal_analysis.ipynb` | Perubahan topik dan sentimen dari waktu ke waktu (RQ3). | `outputs/topic_modeling/final/`, `outputs/sentiment/` | `outputs/temporal/` |
+| `07_temporal_analysis.ipynb` | Perubahan topik dan sentimen dari waktu ke waktu (RQ3). | `outputs/topic_modeling/final/`, `outputs/sentiment/` | `data/outputs/temporal/` |
 
 Jalankan notebook sesuai urutan nomor. Notebook 06 dan 07 memakai hasil topic modeling, jadi `05_topic_modeling.ipynb` harus dijalankan lebih dulu.
+
+### Menjalankan notebook
+
+Lokal: aktifkan virtual environment, lalu buka notebook dari folder `notebook/` (Jupyter atau VS Code). Path input dan output dideteksi otomatis relatif terhadap root repo. Notebook juga dapat dijalankan di Google Colab dengan menyesuaikan variabel `ROOT` pada sel konfigurasi path.
+
+Notebook 05 membutuhkan paket tambahan (BERTopic, sentence-transformers, UMAP, HDBSCAN, fastText langdetect) yang dipasang di awal notebook, dan sebaiknya dijalankan dengan GPU.
+
+Checkpoint model BERTopic dan embedding berukuran besar (±1 GB) dan tidak di-commit. Notebook 05 akan membuatnya ulang saat dijalankan.
+
+### Dependencies dan konfigurasi
+
+Notebook mengasumsikan struktur file berikut tersedia setelah tahap analisis sebelumnya:
+
+- `data/outputs/topic_modeling/final/topic_assignments.csv` dan `topic_summary.csv`, dihasilkan oleh `05_topic_modeling.ipynb`.
+- `data/outputs/sentiment/sentiment_predictions.csv`, dihasilkan oleh `06_sentiment_analysis.ipynb`; minimal memiliki kolom `id` dan `sentiment`. Kolom `group` dan `sentiment_method` bersifat opsional.
+- `data/outputs/topic_modeling/final/topic_assignments_full.csv` bersifat opsional dan hanya dipakai untuk membuat contoh post internal.
+
+Notebook mendeteksi root project dengan mencari `topic_assignments.csv` dari direktori kerja saat ini ke direktori induknya. Jalankan dari root project atau folder `notebook/`. Jika deteksi otomatis tidak sesuai, atur environment variable `RQ3_ROOT` ke path root project sebelum membuka kernel notebook. Pastikan folder dan nama file input mengikuti daftar di atas.
+
+### Langkah menjalankan
+
+1. Selesaikan preprocessing data (`03_preprocess_1_3.ipynb`), lalu jalankan `05_topic_modeling.ipynb` dan `06_sentiment_analysis.ipynb` sesuai kebutuhan hingga file input tersedia.
+2. Aktifkan virtual environment, lalu buka `notebook/07_temporal_analysis.ipynb` dengan Jupyter atau VS Code.
+3. Jalankan seluruh sel notebook secara berurutan dari atas ke bawah. Notebook membuat folder output secara otomatis.
+
+Contoh membuka Jupyter dari root repo:
+
+```bash
+.venv\Scripts\activate       # Windows
+# source .venv/bin/activate    # macOS/Linux
+jupyter notebook notebook/07_temporal_analysis.ipynb
+```
 
 ### Output utama
 
@@ -170,17 +195,5 @@ Jalankan notebook sesuai urutan nomor. Notebook 06 dan 07 memakai hasil topic mo
 | `outputs/topic_modeling/final/topic_assignments.csv` | Topik setiap post (`id`, `month`, `topic_id`, `topic_label`, status), dipakai untuk integrasi RQ2 dan RQ3 |
 | `outputs/topic_modeling/final/topic_summary.csv` | Daftar topik, kata kunci, label, dan proporsinya |
 | `outputs/topic_modeling/figures/` | Grafik distribusi topik, kata kunci, intertopic distance map, dan heatmap kemiripan topik |
-
-### Menjalankan notebook
-
-Lokal: aktifkan virtual environment, lalu buka notebook dari folder `notebook/` (Jupyter atau VS Code). Path input dan output dideteksi otomatis relatif terhadap root repo. Notebook juga dapat dijalankan di Google Colab dengan menyesuaikan variabel `ROOT` pada sel konfigurasi path.
-
-Notebook 05 membutuhkan paket tambahan (BERTopic, sentence-transformers, UMAP, HDBSCAN, fastText langdetect) yang dipasang di awal notebook, dan sebaiknya dijalankan dengan GPU.
-
-Checkpoint model BERTopic dan embedding berukuran besar (±1 GB) dan tidak di-commit. Notebook 05 akan membuatnya ulang saat dijalankan.
-
-## Reproduksibilitas
-
-- Seed tetap `2026` dipakai pada pengumpulan data, preprocessing, dan pemodelan.
-- Notebook analisis memvalidasi dataset input (jumlah baris dan hash SHA-256) sebelum memproses data.
-- Daftar ID post per bulan dan log setiap run pengumpulan disimpan di repo.
+| `data/outputs/temporal/figures/` | Grafik tren dan distribusi topik, tema, sentimen, kelompok kata kunci, serta skor sentimen topik per kuartal |
+| `data/outputs/temporal/tables/` | Tabel penjelasan tren dan distribusi data |

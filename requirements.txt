@@ -9,6 +9,7 @@ ipykernel
 # Analisis data (TK 3)
 numpy
 matplotlib
+scipy
 # Topic modeling (05_topic_modeling.ipynb)
 bertopic
 sentence-transformers
