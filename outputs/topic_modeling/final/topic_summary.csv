@@ -1,0 +1,28 @@
+﻿topic_id,count,automatic_label,keywords,topic_label,interpretation_status,percentage_corpus,percentage_assigned
+-1,3198,-1_anak_tidak_orang_tua,"['anak', 'tidak', 'orang', 'tua', 'orang tua', 'pola', 'asuh', 'pola asuh', 'ibu', 'voc']",Unassigned / Outlier,outlier,45.52,
+0,487,0_anak_gentle_tidak_orang,"['anak', 'gentle', 'tidak', 'orang', 'bukan', 'orang tua', 'permissive', 'tua', 'pola', 'pola asuh']","Gentle parenting, permissive parenting, dan batasan pengasuhan",interpretable,6.93,12.72
+1,261,1_tidak_ibu_dulu_orang,"['tidak', 'ibu', 'dulu', 'orang', 'sendiri', 'tua', 'orang tua', 'ortuku', 'selalu', 'sekarang']",Refleksi pengalaman pola asuh masa kecil,interpretable,3.71,6.82
+2,254,2_voc_lucu_no_mama,"['voc', 'lucu', 'no', 'mama', 'no no', 'papa', 'txt', 'dd', 'tidak', 'ku']",Candaan dan metafora gaya parenting,mixed,3.62,6.64
+3,245,3_nikah_suami_istri_menikah,"['nikah', 'suami', 'istri', 'menikah', 'pernikahan', 'belajar', 'tidak', 'ilmu', 'siap', 'belum']",Kesiapan menikah dan menjadi orang tua,interpretable,3.49,6.4
+4,210,4_seminar_belajar_keluarga_tips,"['seminar', 'belajar', 'keluarga', 'tips', 'program', 'buka', 'paud', 'sekolah', 'asuh anak', 'kegiatan']",Seminar dan program edukasi parenting,mixed,2.99,5.49
+5,184,5_tidak_anak_no_anaknya,"['tidak', 'anak', 'no', 'anaknya', 'voc', 'jangan', 'makan', 'orang', 'ilmu', 'no no']","Kedisiplinan, aturan, dan perilaku anak",mixed,2.62,4.81
+6,182,6_buku_baca_baca buku_book,"['buku', 'baca', 'baca buku', 'book', 'read', 'beli', 'bacaan', 'fiksi', 'bukunya', 'anak']",Buku dan literatur parenting,interpretable,2.59,4.75
+7,173,7_trauma_emosi_orang_pola,"['trauma', 'emosi', 'orang', 'pola', 'attachment', 'pola asuh', 'asuh', 'menangis', 'stres', 'anak']",Trauma dan dampak emosional pola asuh,interpretable,2.46,4.52
+8,171,8_gentle_voc_soft_vs voc,"['gentle', 'voc', 'soft', 'vs voc', 'voc gentle', 'vs', 'lembut', 'gentle vs', 'didikan', 'gentle gentle']","Perbandingan gentle, soft, dan VOC parenting",mixed,2.43,4.47
+9,163,9_orang tua_tua_orang_tidak,"['orang tua', 'tua', 'orang', 'tidak', 'asuh orang', 'pola', 'pola asuh', 'asuh', 'tua tidak', 'tua orang']",Evaluasi pola asuh dan pengalaman orang tua,interpretable,2.32,4.26
+10,158,10_uang_tidak_duit_orang,"['uang', 'tidak', 'duit', 'orang', 'miskin', 'kayanya', 'anak', 'ekonomi', 'ku', 'pola']",Kondisi ekonomi keluarga dan kesiapan pengasuhan,interpretable,2.25,4.13
+11,131,11_orang tuanya_tuanya_penasaran_orang,"['orang tuanya', 'tuanya', 'penasaran', 'orang', 'anaknya', 'penasaran orang', 'beliau', 'bapaknya', 'waktu', 'tidak']",Keingintahuan terhadap pola asuh orang lain,mixed,1.86,3.42
+12,115,12_podcast_video_menonton_film,"['podcast', 'video', 'menonton', 'film', 'youtube', 'episode', 'acara', 'tidak', 'willa', 'suka']",Diskusi parenting melalui podcast dan film,interpretable,1.64,3.0
+13,111,13_indonesia_simak_keluarga_keluarga indonesia,"['indonesia', 'simak', 'keluarga', 'keluarga indonesia', 'tema', 'simak siarannya', 'melalui frekuensi', 'frekuensi fm', 'hari membahas', 'siarannya melalui']",Promosi siaran edukasi parenting,promotional,1.58,2.9
+14,110,14_laki_perempuan_laki laki_patriarki,"['laki', 'perempuan', 'laki laki', 'patriarki', 'asuh', 'gender', 'pola', 'pola asuh', 'tidak', 'homo']",Gender dan patriarki dalam pola asuh,mixed,1.57,2.87
+15,109,15_voc_anak_pentingnya_ilmu,"['voc', 'anak', 'pentingnya', 'ilmu', 'batak', 'anak voc', 'tipe', 'betul', 'kocak', 'generasi']",Diskusi pola asuh tegas dan VOC parenting,mixed,1.55,2.85
+16,109,16_bagus_keren_orang tuanya_tuanya,"['bagus', 'keren', 'orang tuanya', 'tuanya', 'papa', 'orang', 'mama papa', 'mama', 'baik', 'benar']",Apresiasi terhadap pola asuh orang lain,limited_context,1.55,2.85
+17,101,17_no_series_voc_ep,"['no', 'series', 'voc', 'ep', 'au', 'vs', 'kiss', 'thee series', 'thee', 'gentle']",Metafora parenting dalam serial dan fandom,limited_relevance,1.44,2.64
+18,98,18_islam_nabi_islami_muslim,"['islam', 'nabi', 'islami', 'muslim', 'kajian', 'agama', 'anak', 'islamic', 'masjid', 'ajaran']",Parenting berdasarkan ajaran Islam,interpretable,1.39,2.56
+19,84,19_nikita_nikita willy_willy_jaehyun,"['nikita', 'nikita willy', 'willy', 'jaehyun', 'alias', 'jago', 'bareng', 'ak', 'damis', 'ungkap']",Parenting selebritas dan fandom,mixed,1.2,2.19
+20,83,20_instagram_akun_foto_twitter,"['instagram', 'akun', 'foto', 'twitter', 'post', 'tweet', 'jenis kelamin', 'kelamin', 'aktif', 'konten']",Aktivitas media sosial dan rangkuman profil akun,limited_relevance,1.18,2.17
+21,68,21_ayah_good_baik_bagus,"['ayah', 'good', 'baik', 'bagus', 'kasih', 'ibu', 'cinta', 'peran', 'ibu ayah', 'mam']",Peran ayah dan ibu dalam pengasuhan,interpretable,0.97,1.78
+22,60,22_western_barat_jepang_korea,"['western', 'barat', 'jepang', 'korea', 'asian', 'asia', 'la', 'cina', 'vs', 'tiger']",Perbandingan parenting Asia dan Barat,interpretable,0.85,1.57
+23,60,23_gen_gen alpha_alpha_boomer,"['gen', 'gen alpha', 'alpha', 'boomer', 'milenial', 'boomers', 'tua gen', 'tua', 'orang tua', 'gen milenial']",Perbedaan gaya parenting antargenerasi,interpretable,0.85,1.57
+24,51,24_adik_kakak_adiknya_kakaknya,"['adik', 'kakak', 'adiknya', 'kakaknya', 'pertama', 'anak pertama', 'tidak', 'abang', 'saudara', 'ku']",Pola asuh dan hubungan antarsaudara,mixed,0.73,1.33
+25,50,25_mental_mental health_health_kesehatan mental,"['mental', 'mental health', 'health', 'kesehatan mental', 'kesehatan', 'psikolog', 'gangguan', 'pola', 'psikologi', 'pola asuh']",Parenting dan kesehatan mental,interpretable,0.71,1.31
